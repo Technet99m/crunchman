@@ -1,0 +1,30 @@
+{
+  "name": "@crunchman/cli",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun --watch src/index.ts",
+    "start": "bun src/index.ts",
+    "build": "bun build src/index.ts --outdir dist --target bun",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@ai-sdk/anthropic": "2",
+    "@ai-sdk/google": "2",
+    "@ai-sdk/openai": "2",
+    "@crunchman/core": "workspace:*",
+    "ai": "5",
+    "drizzle-orm": "^0.45.1",
+    "hono": "^4.12.8",
+    "mysql2": "^3.19.1",
+    "papaparse": "^5.5.3",
+    "postgres": "^3.4.8",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/papaparse": "^5.5.2",
+    "bun-types": "latest",
+    "typescript": "^5.8.2"
+  }
+}

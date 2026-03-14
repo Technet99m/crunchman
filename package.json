@@ -1,0 +1,23 @@
+{
+  "name": "crunchman",
+  "version": "0.0.1",
+  "description": "Local-first AI-powered data query workbench",
+  "author": "technet99m",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/technet99m/crunchman"
+  },
+  "homepage": "https://github.com/technet99m/crunchman#readme",
+  "private": true,
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "dev": "bun run --filter=./apps/web dev",
+    "dev:cli": "bun run --filter=./apps/cli dev",
+    "build": "bun run --filter='*' build",
+    "typecheck": "bun run --filter='*' typecheck"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.2"
+  }
+}

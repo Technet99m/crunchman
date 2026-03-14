@@ -1,0 +1,30 @@
+node_modules/
+dist/
+.turbo/
+
+# Vite
+apps/web/dist/
+apps/web/.vite/
+
+# TanStack temp
+apps/web/.tanstack/
+
+# TanStack Router (auto-generated)
+apps/web/src/routeTree.gen.ts
+
+# Bun
+bun.lockb
+*.bun
+
+# Env / secrets
+.env
+.env.local
+.env.*.local
+.ai-key
+
+# Local Claude config
+.claude/
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,5 +1,6 @@
 import { Hono } from 'hono'
 import { cors } from 'hono/cors'
+import { serveStatic } from 'hono/bun'
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { proxyRoute } from './routes/proxy'
@@ -87,6 +88,13 @@ app.route('/api/db', dbRoute)
 app.route('/api/csv', csvRoute)
 app.route('/api/context', contextRoute)
 app.route('/api/chat', chatRoute)
+
+// Serve built frontend (production). API routes above take priority.
+const webDist = join(import.meta.dir, '..', '..', '..', 'apps', 'web', 'dist')
+if (existsSync(webDist)) {
+  app.use('/*', serveStatic({ root: webDist }))
+  app.use('/*', serveStatic({ path: join(webDist, 'index.html') }))
+}
 
 const server = Bun.serve({
   port: 3001,
